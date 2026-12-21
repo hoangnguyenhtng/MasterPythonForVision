@@ -1,64 +1,71 @@
-# Master Python for Vision AI Engineer
+# Master Python for Vision AI
 
-Lộ trình thực hành Python dành cho kỹ sư Computer Vision: viết code đúng, đo được, kiểm thử được và đủ sạch để đưa vào production.
+A **16-week practical learning roadmap** for developing the Python, computer vision and software engineering skills needed to build maintainable industrial vision systems.
 
-## Kết quả đầu ra
+[Tiếng Việt — Hướng dẫn đầy đủ](README.vi.md) · [16-week syllabus and rubric](SYLLABUS.md)
 
-Sau khi hoàn thành, bạn có thể:
+## Start here
 
-- thao tác ảnh và tensor hiệu quả bằng NumPy/OpenCV;
-- thiết kế pipeline tiền xử lý, augmentation và data loading có thể tái lập;
-- triển khai các phép biến đổi hình học, calibration và coordinate mapping;
-- đánh giá classification/detection/segmentation đúng cách;
-- profile, tối ưu và đóng gói một inference pipeline;
-- viết type hint, test, logging, config và CLI theo chuẩn dự án thực tế.
+1. Review [Python fundamentals](notebooks/00_basic_review.ipynb).
+2. Complete the [diagnostic notebook](notebooks/00_diagnostic.ipynb) to choose your starting point.
+3. Follow the weekly notebooks and complete each project's acceptance criteria.
+4. Use the [syllabus](SYLLABUS.md) to track progress and assess work against the common rubric.
 
-## Cách học
+## Learning roadmap
 
-Mỗi module gồm `theory.md` và `exercises.md`. Học theo vòng lặp:
+| Weeks | Focus | Practical outcome |
+| --- | --- | --- |
+| 1–4 | Engineering Python | Modular inspection engine, file handling, tests, logging and concurrency |
+| 5–9 | NumPy and OpenCV | Thresholding, morphology, geometric measurements and alignment |
+| 10 | Calibration and robot offset | Coordinate mapping and error analysis |
+| 11–13 | PyQt and industrial integration | Live camera GUI, ROI, recipes and PLC simulation |
+| 14–15 | YOLO and deployment | Dataset splitting, model evaluation, ONNX and hybrid vision |
+| 16 | Capstone | Complete vision inspection system with traceability and fault testing |
 
-1. Đọc lý thuyết và tự chạy các ví dụ nhỏ.
-2. Làm bài không xem gợi ý trong ít nhất 30 phút.
-3. Viết test cho edge cases trước khi tối ưu.
-4. Ghi benchmark và kết luận vào learning journal.
-5. Chỉ chuyển module khi đạt Definition of Done.
+## Setup
 
-## Lộ trình notebook 16 tuần
-
-| Giai đoạn | Tuần | Sản phẩm chính |
-|---|---:|---|
-| Python Engineering | 1–4 | Detection Processor, Batch Processor, Inspection Engine |
-| NumPy/OpenCV | 5–9 | Threshold Lab, Shape Station, Difference Inspector |
-| Calibration/Robot | 10 | Label Center Offset System |
-| PyQt/Industrial integration | 11–13 | Live GUI, ROI/recipe, PLC simulator |
-| YOLO/AI deployment | 14–15 | Factory Detector, Precision Locator |
-| Capstone | 16 | Complete Vision Inspection System |
-
-Chi tiết tiến độ nằm tại [SYLLABUS.md](SYLLABUS.md). Nếu cần ôn nền tảng, bắt đầu bằng
-[`notebooks/00_basic_review.ipynb`](notebooks/00_basic_review.ipynb), sau đó làm
-[`notebooks/00_diagnostic.ipynb`](notebooks/00_diagnostic.ipynb) để chọn tuần xuất phát theo rubric.
-Các file Markdown trong `modules/` là tài liệu tham khảo cô đọng; notebook là curriculum chính.
-
-Mỗi notebook gồm lý thuyết, ví dụ chạy được, câu hỏi kiểm tra hiểu bài, bài tập, test template,
-project nhà máy, acceptance criteria và exit ticket. Tạo lại notebook bằng:
-
-```powershell
-python tools/generate_notebooks.py
-```
-
-## Quy ước làm bài
-
-- Không sửa input ngoài ý muốn; ghi rõ shape, dtype, color space trong docstring.
-- Seed mọi nguồn ngẫu nhiên khi cần tái lập.
-- Không tối ưu theo cảm giác: luôn có baseline và benchmark.
-- Mỗi hàm xử lý ảnh phải có ít nhất test cho ảnh rỗng/sai shape, grayscale, RGB/BGR và dtype bất thường khi phù hợp.
-- Tọa độ box dùng quy ước half-open `[x1, y1, x2, y2)` trừ khi đề bài nói khác.
-
-## Thiết lập nhanh
+Use a Python 3.10+ virtual environment. The main requirements cover the core Python/OpenCV exercises and quality tools; individual notebooks may require optional libraries for advanced topics.
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-pytest -q
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pytest -q
 ```
+
+Open the notebooks in an editor with Jupyter support or install JupyterLab into your environment:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install jupyterlab
+.\.venv\Scripts\python.exe -m jupyterlab
+```
+
+On macOS/Linux, use `.venv/bin/python` instead of the Windows path.
+
+## Repository structure
+
+| Path | Contents |
+| --- | --- |
+| [notebooks/](notebooks/) | Diagnostic, basic review and 16 weekly curriculum notebooks |
+| [modules/](modules/) | Concise theory, exercises and capstone brief |
+| [Practise/OpenCV/](Practise/OpenCV/) | Additional OpenCV practice notebooks |
+| [tools/](tools/) | Notebook generation tooling |
+| [tests/](tests/) | Curriculum structure and notebook integrity tests |
+| [SYLLABUS.md](SYLLABUS.md) | Weekly roadmap, rubric and definition of done |
+
+## Study and engineering principles
+
+- Document image shape, dtype, color space and coordinate conventions.
+- Test edge cases and compare performance against a measurable baseline.
+- Separate training, validation and test samples to avoid data leakage.
+- Record reproducible experiments and explain trade-offs.
+- Complete each module's acceptance criteria before progressing.
+
+This is a learning repository, not a pre-certified production application. Its smoke tests check curriculum structure; they do not validate every exercise or external hardware integration.
+
+## Regenerate notebooks
+
+```bash
+python tools/generate_notebooks.py
+```
+
+Run only when intentionally rebuilding the generated curriculum; review the resulting diff before committing.
