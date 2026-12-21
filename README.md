@@ -1,6 +1,10 @@
-# Master Python for Vision AI
+# Python for Vision AI — Learning Roadmap
 
 A **16-week practical learning roadmap** for developing the Python, computer vision and software engineering skills needed to build maintainable industrial vision systems.
+
+**Repository:** `python-for-vision-roadmap`  
+**Technology:** Python 3.10+, NumPy, OpenCV, Jupyter, PyQt, pytest, Ruff, mypy; advanced modules introduce YOLO/ONNX  
+**Visibility:** Public  
 
 [Tiếng Việt — Hướng dẫn đầy đủ](README.vi.md) · [16-week syllabus and rubric](SYLLABUS.md)
 
@@ -22,7 +26,13 @@ A **16-week practical learning roadmap** for developing the Python, computer vis
 | 14–15 | YOLO and deployment | Dataset splitting, model evaluation, ONNX and hybrid vision |
 | 16 | Capstone | Complete vision inspection system with traceability and fault testing |
 
+## Project workflow
+
+Diagnostic → weekly theory and notebook → exercise and tests → measurable project checkpoint → capstone.
+
 ## Setup
+
+Use the GitHub **Code** menu to copy the current clone URL, clone the repository, and open its root folder. Follow the environment and project-specific instructions below.
 
 Use a Python 3.10+ virtual environment. The main requirements cover the core Python/OpenCV exercises and quality tools; individual notebooks may require optional libraries for advanced topics.
 
@@ -69,3 +79,13 @@ python tools/generate_notebooks.py
 ```
 
 Run only when intentionally rebuilding the generated curriculum; review the resulting diff before committing.
+
+## Verification checklist
+
+Run the curriculum-structure tests and diagnostic notebook. Complete the weekly definition of done and record your own results; hardware and ML outcomes require independent validation.
+
+These are recommended verification steps, not a claim that this README update executed builds, tests or device integration. Record the environment, inputs and observed results before relying on the project.
+
+## License and attribution
+
+No root-level license file was found during this review. Do not assume permission to redistribute; retain original credits and check licenses in nested projects, external libraries and assets.
